@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>usarHUB | The Academic Vault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff', 100: '#e0effe', 200: '#bae0fd', 300: '#7cc6fb', 
+                            400: '#38abf8', 500: '#0e8ce9', 600: '#026fc7', 700: '#0358a1', 
+                            800: '#074b85', 900: '#0c3f6f', 950: '#082849',
+                        },
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .mesh-gradient {
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(210,100%,96%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(220,100%,96%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(210,100%,96%,1) 0, transparent 50%), 
+                radial-gradient(at 0% 100%, hsla(220,100%,96%,1) 0, transparent 50%);
+        }
+        .resource-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .resource-card:hover {
+            transform: translateY(-8px);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; border: 2px solid #f8fafc; }
+        ::-webkit-scrollbar-thumb:hover { background: #0e8ce9; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .tab-active { @apply bg-brand-600 text-white shadow-lg shadow-brand-200; }
+        .tab-inactive { @apply bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-700; }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 font-sans selection:bg-brand-100 selection:text-brand-700 mesh-gradient">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-[100] glass-nav border-b border-slate-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-11 h-11 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl flex items-center justify-center text-white shadow-xl group-hover:rotate-6 transition-all duration-300">
+                    <i class="fas fa-vault text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">usar<span class="text-brand-600">HUB</span></span>
+                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Academic Vault</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-10 text-sm font-bold text-slate-600">
+                <a href="#categories" class="hover:text-brand-600 transition-colors">Categories</a>
+                <a href="#branches" class="hover:text-brand-600 transition-colors">Explorer</a>
+                <a href="#team" class="hover:text-brand-600 transition-colors">Team</a>
+                <a href="#faq" class="hover:text-brand-600 transition-colors">FAQ</a>
+                <button onclick="toggleModal('upload-modal')" class="bg-slate-900 text-white px-7 py-3 rounded-2xl hover:bg-brand-600 transition-all shadow-xl shadow-slate-200 active:scale-95">
+                    <i class="fas fa-cloud-arrow-up mr-2"></i>Contribute
+                </button>
+            </div>
+
+            <div class="lg:hidden">
+                <button onclick="toggleMobileMenu()" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-8 space-y-4 shadow-2xl">
+            <a href="#categories" onclick="toggleMobileMenu()" class="block font-bold text-slate-600">Categories</a>
+            <a href="#branches" onclick="toggleMobileMenu()" class="block font-bold text-slate-600">Explorer</a>
+            <a href="#team" onclick="toggleMobileMenu()" class="block font-bold text-slate-600">Team</a>
+            <button onclick="toggleModal('upload-modal'); toggleMobileMenu()" class="w-full bg-brand-600 text-white py-4 rounded-2xl font-bold">Contribute</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative pt-32 pb-20 md:pt-52 md:pb-44 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white border border-slate-200 shadow-sm mb-10 float-anim">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest">GGSIPU Sessions 2026 Live</span>
+                </div>
+                
+                <h1 class="text-5xl md:text-8xl font-black text-slate-900 mb-8 tracking-tight leading-[1.05]">
+                    Your Academic <br class="hidden md:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-500 to-blue-400">Empire Begins Here.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-14 font-medium leading-relaxed">
+                    The most organized repository for USAR students. Verified PYQs, premium notes, and lab manuals designed for peak performance.
+                </p>
+
+                <div class="max-w-3xl mx-auto relative group">
+                    <div class="absolute inset-0 bg-brand-200/20 blur-3xl opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+                    <div class="relative bg-white p-2 rounded-[2.5rem] shadow-2xl border border-slate-200 flex items-center">
+                        <div class="pl-6 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-slate-400 group-focus-within:text-brand-600 transition"></i>
+                        </div>
+                        <input type="text" id="resourceSearch" placeholder="Search by subject, code, or topic..." 
+                            class="block w-full px-6 py-5 bg-transparent border-none focus:ring-0 outline-none text-slate-800 font-semibold text-lg placeholder:text-slate-400">
+                        <button class="bg-brand-600 text-white px-8 py-4 rounded-[1.8rem] font-bold shadow-lg hover:bg-brand-700 transition active:scale-95 hidden sm:block">
+                            Search Vault
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Gradients -->
+        <div class="absolute top-0 -left-1/4 w-1/2 h-1/2 bg-brand-100/30 rounded-full blur-[160px] pointer-events-none"></div>
+        <div class="absolute bottom-0 -right-1/4 w-1/2 h-1/2 bg-indigo-100/30 rounded-full blur-[160px] pointer-events-none"></div>
+    </section>
+
+    <!-- STATS BENTO -->
+    <section class="max-w-7xl mx-auto px-6 mb-24">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 p-10 bg-white border border-slate-100 rounded-[3rem] shadow-xl shadow-slate-100/50">
+            <div class="text-center md:border-r border-slate-100 last:border-0 py-4">
+                <div class="text-4xl font-black text-slate-900 mb-1">800+</div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Resources</p>
+            </div>
+            <div class="text-center md:border-r border-slate-100 last:border-0 py-4">
+                <div class="text-4xl font-black text-brand-600 mb-1">10k+</div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Downloads</p>
+            </div>
+            <div class="text-center md:border-r border-slate-100 last:border-0 py-4">
+                <div class="text-4xl font-black text-slate-900 mb-1">100%</div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Verified</p>
+            </div>
+            <div class="text-center last:border-0 py-4">
+                <div class="text-4xl font-black text-brand-600 mb-1">4.9/5</div>
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Student Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="py-24 bg-slate-50/50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl font-black text-slate-900 mb-3 tracking-tight">Structured Learning.</h2>
+                    <p class="text-slate-500 font-medium">Browse our core repositories curated by toppers.</p>
+                </div>
+                <div id="user-status" class="px-4 py-2 bg-white rounded-2xl border border-slate-200 text-[10px] font-mono font-bold text-slate-400 shadow-sm">
+                    READY
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- PYQ Card -->
+                <div class="group bg-white p-10 rounded-4xl border border-slate-100 hover:border-brand-200 hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-50 rounded-bl-[4rem] group-hover:w-32 group-hover:h-32 transition-all"></div>
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition relative">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-800">PYQ Archive</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Access previous year question papers from the last 5 years, meticulously categorized.</p>
+                    <div class="flex items-center gap-2 text-xs font-bold text-brand-600">
+                        <span class="bg-brand-50 px-3 py-1.5 rounded-lg uppercase tracking-wider">150+ PDFs</span>
+                        <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Notes Card -->
+                <div class="group bg-white p-10 rounded-4xl border border-slate-100 hover:border-emerald-200 hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-[4rem] group-hover:w-32 group-hover:h-32 transition-all"></div>
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition relative">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-800">Master Notes</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Clean, concise, and exam-focused notes created by the department's top students.</p>
+                    <div class="flex items-center gap-2 text-xs font-bold text-emerald-600">
+                        <span class="bg-emerald-50 px-3 py-1.5 rounded-lg uppercase tracking-wider">Handwritten</span>
+                        <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Lab Card -->
+                <div class="group bg-white p-10 rounded-4xl border border-slate-100 hover:border-orange-200 hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-orange-50 rounded-bl-[4rem] group-hover:w-32 group-hover:h-32 transition-all"></div>
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl mb-8 group-hover:scale-110 transition relative">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 text-slate-800">Lab Manuals</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Ready-to-use manuals with code snippets, circuit diagrams, and viva answers.</p>
+                    <div class="flex items-center gap-2 text-xs font-bold text-orange-600">
+                        <span class="bg-orange-50 px-3 py-1.5 rounded-lg uppercase tracking-wider">Updated for 2026</span>
+                        <i class="fas fa-arrow-right ml-1 group-hover:translate-x-1 transition"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORER -->
+    <section id="branches" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-10">
+                <div class="max-w-xl">
+                    <h2 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">Resource Explorer</h2>
+                    <p class="text-slate-500 font-medium">Precision filtering across all 8 semesters for AI-DS, AIML, IIoT, and Robotics engineering.</p>
+                </div>
+                
+                <div class="w-full lg:w-auto flex flex-col gap-4">
+                    <!-- Branch Selection -->
+                    <div class="flex bg-slate-50 p-1.5 rounded-2xl overflow-x-auto no-scrollbar border border-slate-100">
+                        <button onclick="updateFilters({branch: 'aids'})" id="bt-aids" class="bt flex-1 min-w-[100px] px-6 py-3 rounded-xl text-xs font-bold transition-all tab-active whitespace-nowrap">AI-DS</button>
+                        <button onclick="updateFilters({branch: 'aiml'})" id="bt-aiml" class="bt flex-1 min-w-[100px] px-6 py-3 rounded-xl text-xs font-bold transition-all tab-inactive whitespace-nowrap">AI-ML</button>
+                        <button onclick="updateFilters({branch: 'iiot'})" id="bt-iiot" class="bt flex-1 min-w-[100px] px-6 py-3 rounded-xl text-xs font-bold transition-all tab-inactive whitespace-nowrap">IIoT</button>
+                        <button onclick="updateFilters({branch: 'robot'})" id="bt-robot" class="bt flex-1 min-w-[100px] px-6 py-3 rounded-xl text-xs font-bold transition-all tab-inactive whitespace-nowrap">Robotics</button>
+                    </div>
+                    <!-- Semester Selection -->
+                    <div class="flex bg-slate-50 p-1.5 rounded-2xl overflow-x-auto no-scrollbar gap-1 border border-slate-100" id="semester-tabs-container">
+                        <button onclick="updateFilters({sem: 0})" id="st-0" class="st px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all tab-active whitespace-nowrap">All Sem</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div id="resource-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 min-h-[400px]">
+                <!-- Skeleton Loading State -->
+                <div class="p-6 bg-slate-50 rounded-3xl animate-pulse h-64"></div>
+                <div class="p-6 bg-slate-50 rounded-3xl animate-pulse h-64"></div>
+                <div class="p-6 bg-slate-50 rounded-3xl animate-pulse h-64"></div>
+                <div class="p-6 bg-slate-50 rounded-3xl animate-pulse h-64"></div>
+            </div>
+            
+            <div id="empty-state" class="hidden text-center py-32">
+                <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6 text-slate-300">
+                    <i class="fas fa-magnifying-glass text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-400">No resources found in this filter.</h3>
+                <p class="text-slate-400 text-sm mt-1">Try changing the semester or branch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SYLLABUS -->
+    <section class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-3 gap-16 items-center">
+                <div class="lg:col-span-1">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 tracking-tight">Know Your <br>Curriculum.</h2>
+                    <p class="text-slate-400 font-medium mb-10 leading-relaxed">We maintain the most up-to-date GGSIPU curriculum breakdown for the current semester.</p>
+                    <button class="bg-brand-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-brand-500 transition shadow-2xl shadow-brand-900">
+                        View Full Roadmap
+                    </button>
+                </div>
+                <div class="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+                    <div class="p-8 bg-white/5 border border-white/10 rounded-4xl hover:bg-white/10 transition group">
+                        <i class="fas fa-brain text-brand-400 text-3xl mb-6"></i>
+                        <h4 class="text-xl font-black mb-3 group-hover:text-brand-400 transition">AI & DS</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Foundational DS, Machine Learning, and Real-world Data Engineering pipelines.</p>
+                        <div class="h-1 w-12 bg-slate-800 rounded-full"></div>
+                    </div>
+                    <div class="p-8 bg-white/5 border border-white/10 rounded-4xl hover:bg-white/10 transition group">
+                        <i class="fas fa-robot text-emerald-400 text-3xl mb-6"></i>
+                        <h4 class="text-xl font-black mb-3 group-hover:text-emerald-400 transition">Robotics</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Kinematics, Control Systems, and Embedded Hardware programming.</p>
+                        <div class="h-1 w-12 bg-slate-800 rounded-full"></div>
+                    </div>
+                    <div class="p-8 bg-white/5 border border-white/10 rounded-4xl hover:bg-white/10 transition group">
+                        <i class="fas fa-industry text-amber-400 text-3xl mb-6"></i>
+                        <h4 class="text-xl font-black mb-3 group-hover:text-amber-400 transition">IIoT</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Sensor Networks, Fog Computing, and Industrial Automation protocols.</p>
+                        <div class="h-1 w-12 bg-slate-800 rounded-full"></div>
+                    </div>
+                    <div class="p-8 bg-white/5 border border-white/10 rounded-4xl hover:bg-white/10 transition group">
+                        <i class="fas fa-code text-indigo-400 text-3xl mb-6"></i>
+                        <h4 class="text-xl font-black mb-3 group-hover:text-indigo-400 transition">AI & ML</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Deep Neural Networks, Reinforcement Learning, and Computer Vision.</p>
+                        <div class="h-1 w-12 bg-slate-800 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- BG Blur -->
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-600/20 blur-[120px] rounded-full"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-50 pt-24 pb-12 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white font-bold">UH</div>
+                        <span class="text-2xl font-black text-slate-900 tracking-tight">usarHUB</span>
+                    </div>
+                    <p class="text-slate-500 font-medium leading-relaxed mb-8">The ultimate digital fortress for USAR students. Built for excellence, driven by community.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-brand-600 hover:border-brand-600 transition shadow-sm"><i class="fab fa-github"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-brand-600 hover:border-brand-600 transition shadow-sm"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-slate-400 hover:text-brand-600 hover:border-brand-600 transition shadow-sm"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-black text-slate-900 mb-8 uppercase text-xs tracking-widest">Resources</h5>
+                    <ul class="space-y-4 font-bold text-slate-500 text-sm">
+                        <li><a href="#" class="hover:text-brand-600 transition">Previous Year Papers</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">Topper's Notes</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">Lab Manuals</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">Assignments</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-black text-slate-900 mb-8 uppercase text-xs tracking-widest">Support</h5>
+                    <ul class="space-y-4 font-bold text-slate-500 text-sm">
+                        <li><a href="#" class="hover:text-brand-600 transition">Report Missing PDF</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">API Documentation</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">Syllabus Guide</a></li>
+                        <li><a href="#" class="hover:text-brand-600 transition">Join the Team</a></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-4xl border border-slate-200 shadow-xl shadow-slate-100">
+                    <h5 class="font-black text-slate-900 mb-4 uppercase text-xs tracking-widest">Quick Join</h5>
+                    <p class="text-xs text-slate-500 font-medium mb-6">Stay updated with the latest uploads via our newsletter.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="Email Address" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-4 text-sm outline-none focus:ring-2 focus:ring-brand-500/20 font-bold">
+                        <button class="absolute right-2 top-2 bottom-2 bg-brand-600 text-white px-4 rounded-xl text-xs font-black uppercase"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-12 border-t border-slate-200 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <p>© 2026 usarHUB — A Community Initiative</p>
+                <p>Designed with <i class="fas fa-heart text-rose-500 mx-1 animate-pulse"></i> for USAR Students</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONTRIBUTION MODAL -->
+    <div id="upload-modal" class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden transition-all">
+        <div class="bg-white rounded-5xl shadow-2xl w-full max-w-xl p-12 relative scale-95 transition-transform">
+            <button onclick="toggleModal('upload-modal')" class="absolute top-10 right-10 w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="mb-10 text-center">
+                <div class="w-20 h-20 bg-brand-50 rounded-3xl flex items-center justify-center text-brand-600 text-3xl mx-auto mb-6">
+                    <i class="fas fa-cloud-arrow-up"></i>
+                </div>
+                <h3 class="text-4xl font-black mb-2 tracking-tight text-slate-900">Add to Vault</h3>
+                <p class="text-slate-500 font-medium">Contribute verified study material to the hub.</p>
+            </div>
+            
+            <form id="uploadForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Branch</label>
+                    <select id="formBranch" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-brand-500/20 font-bold text-slate-700">
+                        <option value="aids">AI-DS</option>
+                        <option value="aiml">AI-ML</option>
+                        <option value="iiot">IIoT</option>
+                        <option value="robot">Robotics</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Semester</label>
+                    <select id="formSem" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-brand-500/20 font-bold text-slate-700">
+                        <option value="1">1st Sem</option><option value="2">2nd Sem</option><option value="3">3rd Sem</option>
+                        <option value="4">4th Sem</option><option value="5">5th Sem</option><option value="6">6th Sem</option>
+                        <option value="7">7th Sem</option><option value="8">8th Sem</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Subject Name & Code</label>
+                    <input id="formTitle" type="text" placeholder="e.g. Applied Mathematics-I (BS-101)" required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-brand-500/20 font-bold">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Cloud URL (Google Drive/Mega)</label>
+                    <input id="formLink" type="url" placeholder="https://drive.google.com/file/d/..." required class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-brand-500/20 font-bold">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Resource Type</label>
+                    <select id="formType" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:ring-2 focus:ring-brand-500/20 font-bold text-slate-700">
+                        <option value="PYQ">Question Paper</option>
+                        <option value="Notes">Study Notes</option>
+                        <option value="Manual">Lab Manual</option>
+                        <option value="Assignment">Assignment</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button type="submit" id="submitBtn" class="w-full bg-brand-600 text-white font-black py-4 rounded-2xl hover:bg-brand-700 transition shadow-2xl shadow-brand-200 active:scale-95">
+                        Publish to Vault
+                    </button>
+                </div>
+            </form>
+            <div id="status-msg" class="hidden mt-8 p-5 rounded-2xl text-center text-xs font-black border uppercase tracking-wider"></div>
+        </div>
+    </div>
+
+    <!-- CORE LOGIC & FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Environment Globals
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'usarhub-pro-v2';
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let user = null;
+        let allResources = [];
+        let filters = { branch: 'aids', sem: 0, search: '' };
+
+        // 1. Initial Auth
+        const initAuth = async () => {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+                await signInAnonymously(auth);
+            }
+        };
+
+        onAuthStateChanged(auth, (u) => {
+            user = u;
+            const statusLabel = document.getElementById('user-status');
+            if (u) {
+                statusLabel.innerHTML = `<span class="text-brand-600">AUTH:</span> ${u.uid.substring(0,8).toUpperCase()}`;
+                listenToResources();
+            } else {
+                statusLabel.innerText = "CONNECTING...";
+            }
+        });
+
+        // 2. Data Listener
+        const listenToResources = () => {
+            if (!user) return;
+            const collPath = collection(db, 'artifacts', appId, 'public', 'data', 'resources');
+            onSnapshot(collPath, (snap) => {
+                allResources = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                renderResources();
+            }, (err) => {
+                console.error("Firestore Error:", err);
+                const container = document.getElementById('resource-grid');
+                container.innerHTML = `<div class="col-span-full p-10 bg-rose-50 rounded-3xl text-rose-600 font-bold text-center">Failed to load vault. Please refresh.</div>`;
+            });
+        };
+
+        // 3. Rendering Logic
+        function renderResources() {
+            const container = document.getElementById('resource-grid');
+            const empty = document.getElementById('empty-state');
+            container.innerHTML = '';
+
+            const filtered = allResources.filter(r => {
+                const bMatch = r.branch === filters.branch;
+                const sMatch = filters.sem === 0 || parseInt(r.sem) === filters.sem;
+                const qMatch = r.title.toLowerCase().includes(filters.search.toLowerCase());
+                return bMatch && sMatch && qMatch;
+            }).sort((a,b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+
+            if (filtered.length === 0) {
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                filtered.forEach(res => {
+                    const iconMap = { 'PYQ': 'fa-file-invoice', 'Notes': 'fa-book-open', 'Manual': 'fa-flask', 'Assignment': 'fa-tasks' };
+                    const colorMap = { 'PYQ': 'brand', 'Notes': 'emerald', 'Manual': 'orange', 'Assignment': 'rose' };
+                    const c = colorMap[res.type] || 'slate';
+                    const icon = iconMap[res.type] || 'fa-file';
+
+                    const el = document.createElement('div');
+                    el.className = "resource-card bg-white p-8 rounded-4xl border border-slate-100 hover:shadow-2xl flex flex-col justify-between";
+                    el.innerHTML = `
+                        <div>
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="w-12 h-12 bg-${c}-50 text-${c}-600 rounded-xl flex items-center justify-center text-lg"><i class="fas ${icon}"></i></div>
+                                <span class="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg bg-slate-50 text-slate-400 border border-slate-100">${res.type}</span>
+                            </div>
+                            <h4 class="text-lg font-black text-slate-900 mb-2 leading-tight line-clamp-2 min-h-[3.5rem]">${res.title}</h4>
+                            <div class="flex items-center gap-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-8">
+                                <span class="flex items-center gap-1.5"><i class="far fa-calendar"></i> Sem ${res.sem}</span>
+                                <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+                                <span class="flex items-center gap-1.5"><i class="fas fa-microchip"></i> ${res.branch.toUpperCase()}</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="${res.link}" target="_blank" class="flex-1 bg-slate-900 text-white py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-brand-600 transition text-center shadow-lg active:scale-95">Open Vault</a>
+                            <button class="w-12 bg-slate-100 text-slate-400 rounded-2xl hover:text-brand-600 transition"><i class="fas fa-share-alt"></i></button>
+                        </div>
+                    `;
+                    container.appendChild(el);
+                });
+            }
+        }
+
+        // 4. Interface Controls
+        window.updateFilters = (newVal) => {
+            filters = { ...filters, ...newVal };
+            
+            if (newVal.branch) {
+                document.querySelectorAll('.bt').forEach(b => b.classList.replace('tab-active', 'tab-inactive'));
+                document.getElementById('bt-' + newVal.branch).classList.replace('tab-inactive', 'tab-active');
+            }
+            if (newVal.sem !== undefined) {
+                document.querySelectorAll('.st').forEach(b => b.classList.replace('tab-active', 'tab-inactive'));
+                document.getElementById('st-' + newVal.sem).classList.replace('tab-inactive', 'tab-active');
+            }
+            renderResources();
+        };
+
+        window.toggleModal = (id) => {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                modal.querySelector('div').classList.remove('scale-95');
+                modal.querySelector('div').classList.add('scale-100');
+            }
+        };
+
+        window.toggleMobileMenu = () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // UI Handlers
+        document.getElementById('resourceSearch').addEventListener('input', (e) => {
+            filters.search = e.target.value;
+            renderResources();
+        });
+
+        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!user) return;
+            
+            const btn = document.getElementById('submitBtn');
+            const msg = document.getElementById('status-msg');
+            btn.disabled = true;
+            btn.innerText = "PUBLISHING...";
+
+            const payload = {
+                branch: document.getElementById('formBranch').value,
+                sem: parseInt(document.getElementById('formSem').value),
+                type: document.getElementById('formType').value,
+                title: document.getElementById('formTitle').value,
+                link: document.getElementById('formLink').value,
+                timestamp: serverTimestamp(),
+                uid: user.uid
+            };
+
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'resources'), payload);
+                msg.innerText = "RESOURCE SUCCESSFULLY VAULTED";
+                msg.className = "mt-8 p-5 rounded-2xl text-center text-xs font-black bg-emerald-50 text-emerald-600 border-emerald-100 block";
+                msg.classList.remove('hidden');
+                document.getElementById('uploadForm').reset();
+                setTimeout(() => { toggleModal('upload-modal'); msg.classList.add('hidden'); }, 2000);
+            } catch (err) {
+                msg.innerText = "VAULT ERROR: " + err.message;
+                msg.className = "mt-8 p-5 rounded-2xl text-center text-xs font-black bg-rose-50 text-rose-600 border-rose-100 block";
+                msg.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "PUBLISH TO VAULT";
+            }
+        });
+
+        // Initialize Semesters
+        const initUI = () => {
+            const semContainer = document.getElementById('semester-tabs-container');
+            for(let i=1; i<=8; i++) {
+                const b = document.createElement('button');
+                b.id = `st-${i}`;
+                b.className = "st px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all tab-inactive whitespace-nowrap";
+                b.innerText = `Sem ${i}`;
+                b.onclick = () => updateFilters({sem: i});
+                semContainer.appendChild(b);
+            }
+            initAuth();
+        };
+
+        initUI();
+    </script>
+</body>
+</html>
